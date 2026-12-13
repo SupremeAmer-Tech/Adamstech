@@ -1,0 +1,302 @@
+/* Styles for the customer screens: orders, support, notifications, profile. */
+
+.field select {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+}
+
+.field small {
+  display: block;
+  margin-top: 0.3rem;
+}
+
+.inline-form {
+  display: block;
+  max-width: none;
+}
+
+.bell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--pipe-deep);
+  border-radius: 999px;
+}
+
+.bell:hover {
+  background: var(--water);
+}
+
+.bell-count {
+  position: absolute;
+  top: 0.1rem;
+  right: 0;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: var(--signal);
+  color: var(--ink);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.1rem;
+  text-align: center;
+}
+
+/* Order form */
+
+.order-form fieldset {
+  min-width: 0;
+}
+
+.order-step {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 0.25rem;
+}
+
+.category-grid {
+  display: grid;
+  gap: 0.6rem;
+}
+
+@media (min-width: 640px) {
+  .category-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.category-card {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+  padding: 0.85rem 1rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.category-card input {
+  position: absolute;
+  opacity: 0;
+}
+
+.category-card span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.category-card.is-selected {
+  border-color: var(--pipe);
+  box-shadow: inset 0 0 0 2px var(--pipe);
+  background: var(--water);
+}
+
+.category-card:focus-within {
+  outline: 3px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.location-search {
+  display: flex;
+  gap: 0.5rem;
+  max-width: none;
+}
+
+.location-search input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  background: var(--white);
+}
+
+.photo-pick {
+  justify-self: start;
+  cursor: pointer;
+}
+
+.photo-pick:focus-within {
+  outline: 3px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.file-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.file-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+/* Order page */
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1rem;
+  border-left: 2px solid var(--line);
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 0.9rem 0.75rem;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -1.4rem;
+  top: 0.55rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: var(--pipe);
+}
+
+.timeline li p {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+}
+
+.badge-inv-unpaid {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+
+.badge-inv-pending_confirmation {
+  background: var(--water);
+  color: var(--pipe-deep);
+}
+
+.badge-inv-paid {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+}
+
+/* Review chat */
+
+.review-chat {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 28rem;
+}
+
+.rc-bubble {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: 16px;
+  max-width: 85%;
+}
+
+.rc-bot {
+  background: var(--water);
+  border-bottom-left-radius: 4px;
+  justify-self: start;
+}
+
+.rc-me {
+  background: var(--pipe);
+  color: var(--white);
+  border-bottom-right-radius: 4px;
+  justify-self: end;
+}
+
+.rc-stars {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.rc-star {
+  font-size: 2rem;
+  line-height: 1;
+  padding: 0.2rem 0.3rem;
+  background: none;
+  border: 0;
+  color: var(--line);
+  cursor: pointer;
+}
+
+.rc-star.is-on {
+  color: var(--star);
+}
+
+.rc-star:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.rc-form {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.rc-form textarea {
+  font: inherit;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  width: 100%;
+}
+
+.rc-form .btn {
+  justify-self: start;
+}
+
+/* Notifications */
+
+.notice-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.85rem 0.5rem;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.notice-row:hover {
+  background: var(--paper);
+}
+
+.notice-row.is-unread {
+  background: var(--wash);
+  border-left: 4px solid var(--signal);
+}
+
+.notice-body {
+  display: block;
+  color: var(--muted);
+}
+
+.notice-when {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+}

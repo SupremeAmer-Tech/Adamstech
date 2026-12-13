@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# Environment files hold secrets
+.env
+.env.*
+!.env.example

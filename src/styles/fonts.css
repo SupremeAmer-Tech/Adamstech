@@ -1,0 +1,5 @@
+/* Plus Jakarta Sans carries both headlines and text. It comes from an npm package (see layout.tsx). */
+:root {
+  --font-display: "Plus Jakarta Sans Variable";
+  --font-body: "Plus Jakarta Sans Variable";
+}
